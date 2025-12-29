@@ -14,7 +14,7 @@ class Game:
         self.clock = pygame.time.Clock()
         self.loop = True
         #pathfinder
-        self.pathfinder = Pathfinder(matrix, (0,0), (0,0)) # fix this!
+        self.pathfinder = Pathfinder(matrix) # fix this!
         
         #entities
         self.background = Background("assets/map.png", (0,0))
@@ -29,8 +29,8 @@ class Game:
             self.screen.fill(BACKGROUND)
             
             self.extra_code()
-            self.update()
             self.draw()
+            self.update()
 
 
             pygame.display.update()
@@ -60,3 +60,6 @@ class Game:
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
+            if event.type == pygame.MOUSEBUTTONUP:
+                if event.button == 1:
+                    self.pathfinder.create_path()
