@@ -27,18 +27,20 @@ class Pathfinder:
 
         #roomba
         self.roomba = pygame.sprite.GroupSingle(Roomba())
-        
+        self.roomba_path = self.roomba.sprite
 
     def create_path(self):
         start_x,start_y = self.roomba.sprite.coordinate
-        self.start = self.grid.node(start_x, start_y)
+        self.start = self.grid.node(int(start_x), int(start_y))
 
         end_x , end_y = self.column, self.row
 
         self.end = self.grid.node(end_x, end_y)
         self.finder = AStarFinder(diagonal_movement=DiagonalMovement.always)
         self.path, self.runs = self.finder.find_path(self.start, self.end, self.grid)
-
+        #prueba
+        self.roomba_path.set_path(self.path)
+        # self.roomba.sprite.get_direction()
     def draw_points(self):
         if self.path:
             points = []
@@ -90,7 +92,7 @@ class Pathfinder:
     def update(self):
         self.select.update((self.column*32, self.row*32))
         self.draw_points()
-        #self.roomba.update()
+        self.roomba.sprite.update()
 
 
 
