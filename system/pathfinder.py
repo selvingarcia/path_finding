@@ -6,6 +6,7 @@ from math import ceil
 from entities.select import Select
 from entities.background import matrix
 from settings import COLORS
+from entities.roomba import Roomba
 
 class Pathfinder:
 
@@ -23,10 +24,13 @@ class Pathfinder:
 
         #selection module
         self.select = Select("assets/selection.png")
+
+        #roomba
+        self.roomba = pygame.sprite.GroupSingle(Roomba())
         
 
     def create_path(self):
-        start_x,start_y = [1,1]
+        start_x,start_y = self.roomba.sprite.coordinate
         self.start = self.grid.node(start_x, start_y)
 
         end_x , end_y = self.column, self.row
@@ -39,8 +43,9 @@ class Pathfinder:
         if self.path:
             points = []
             for path in self.path:
-                print(f"x {path.x} y {path.y}")
-                points.append((path.x * 33, path.y * 33))
+                x,y = (path.x * 32 + 16), (path.y * 32 + 16)
+                points.append((x, y))
+                pygame.draw.circle(self.screen,COLORS.get("grape", "blue"), (x,y), 2)
             
             pygame.draw.lines(self.screen, COLORS.get("grape", "blue"), False, points,5)
 
@@ -80,10 +85,12 @@ class Pathfinder:
 
     def draw(self):
         self.select.draw()
+        self.roomba.draw(self.screen)
 
     def update(self):
         self.select.update((self.column*32, self.row*32))
         self.draw_points()
+        #self.roomba.update()
 
 
 
